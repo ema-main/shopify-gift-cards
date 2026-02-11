@@ -1,0 +1,28 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "YOUR_CLIENT_ID"
+name = "Gift Cards Plus"
+application_url = "https://your-app-url.ngrok.io"
+handle = "gift-cards-plus"
+
+[access_scopes]
+scopes = "read_gift_cards,write_gift_cards,read_customers,write_customers"
+
+[auth]
+redirect_urls = [
+  "https://your-app-url.ngrok.io/auth/callback"
+]
+
+[webhooks]
+api_version = "2024-01"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks"
+
+  [[webhooks.subscriptions]]
+  topics = [ "gift_cards/create", "gift_cards/update" ]
+  uri = "/webhooks"
+
+[pos]
+embedded = false
